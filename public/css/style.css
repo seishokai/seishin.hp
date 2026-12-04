@@ -19,7 +19,7 @@ a:hover{text-decoration:underline}
 .logo b{font-size:22px;letter-spacing:.08em}
 .logo small{font-size:11px;color:var(--sub);letter-spacing:.05em}
 .nav{display:flex;gap:4px;list-style:none}
-.nav a{display:block;padding:8px 12px;color:var(--ink);font-size:14px;border-radius:6px}
+.nav a{display:block;padding:8px 10px;white-space:nowrap;color:var(--ink);font-size:14px;border-radius:6px}
 .nav a:hover,.nav a[aria-current=page]{background:var(--soft);color:var(--brand);text-decoration:none}
 .tel-btn{white-space:nowrap;background:var(--brand);color:#fff;padding:8px 14px;border-radius:999px;font-size:14px;font-weight:700}
 .tel-btn:hover{background:var(--brand-d);text-decoration:none}
@@ -126,7 +126,7 @@ h3{font-size:20px;margin-bottom:8px}
 .gate button{background:var(--brand);color:#fff;font-weight:700}
 .gate a.no{background:var(--soft);color:var(--ink)}
 
-@media (max-width:900px){
+@media (max-width:1100px){
   .menu-btn{display:block}
   .tel-btn{display:none}
   .nav{display:none;position:absolute;top:68px;left:0;right:0;background:#fff;flex-direction:column;border-bottom:1px solid var(--line);padding:8px 16px 16px}
