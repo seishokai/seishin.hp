@@ -1,7 +1,10 @@
-/%E5%AE%9F%E7%B8%BE/ /works/ 301
-/%E5%AE%9F%E7%B8%BE /works/ 301
-/実績/ /works/ 301
 /doctor /about/ 301
-/topics/* /news/ 301
+/doctor/ /about/ 301
+/news /news/ 301
+/access /access/ 301
+/about /about/ 301
+/business /business/ 301
+/contact /contact/ 301
+/suppliers /suppliers/ 301
 /cate_topics/* /news/ 301
-/wp/* / 301
+/author/* / 301

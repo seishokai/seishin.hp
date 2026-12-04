@@ -1,21 +1,27 @@
 # 株式会社清新 ホームページ（seishin2015.com）
 
 歯科ディーラー 株式会社清新の会社サイト。制作会社の WordPress から自社管理に移した（2026-12）。
-GitHub（seishokai/seishin.hp）→ Cloudflare Workers（静的アセット、名前 `seishin-hp`）で公開。
+GitHub（seishokai/seishin.hp）の main → Cloudflare Pages（プロジェクト `seishin-hp`）が自動で公開する。
 
-## 決まりごと
-- `public/` の中身がそのまま公開される。ビルドなし・npm なし。素の HTML / CSS / JS だけ
-- 共通の見た目は `public/css/style.css`、メニュー・医療関係者の確認は `public/js/site.js`
-- ヘッダー・フッター・メニューは各ページに同じものが入っている。メニューを変えるときは**全ページ**直す
-- 会社情報（住所・TEL・FAX・許可番号）を変えるときは `grep` で全ページを探して揃える
+## いまの形
+- 旧サイト（WordPress）の表示を**そのまま写した静的サイト**（2026-12-04 にユーザー様指示「全くおんなじにして」）
+- `public/` の中身がそのまま公開される。ビルドなし・npm なし
+- ページ：`index.html` `about/` `business/` `実績/` `suppliers/` `news/` `contact/` `access/` `topics/テスト/`（お知らせ1件目）
+- 見た目・動き：`public/wp/wp-content/themes/system_original_standard/`（旧テーマの CSS・JS・画像）。パスは旧サイトと同じにしてある
+- 写真：`public/wp/wp-content/uploads/`
+- ヘッダー・フッター・メニューは**各ページに同じものが入っている**。変えるときは全ページ直す（grep で探す）
 - 「歯科医療従事者ですか？」の確認は消さない（医療機器・医薬品の情報のため）
-- お知らせを足すとき：`public/news/index.html` と `public/index.html` のお知らせ欄の両方に、新しい順で
-- 旧サイトのアドレスは `public/_redirects` で新しいページへ転送している
-- 制作会社のデザイン・写真・プログラムは使わない（著作権）。文章は清新のもの
 
-## 公開
-- 反映：`npx wrangler deploy`（Cloudflare のアカウント）
-- 仮のアドレス：https://seishin-hp.<account>.workers.dev
-- **本番切り替えのとき**：`public/_headers` の noindex を消す／Cloudflare に seishin2015.com を追加し、
-  **メール（MX など）の設定を先に写してから**ネームサーバーを変える
-- 旧サイトの保守契約は 2027年8月末まで（解約申請は満了日の1ヶ月前まで）
+## 注意
+- デザイン・テーマ・写真の一部は制作会社のもの（著作権）。制作会社の保守契約は 2027年8月末まで
+  （解約申請は満了日の1ヶ月前まで）。問題が出たら自社のデザインに差し替える
+- お問い合わせフォーム：WordPress へは送れないので、送信ボタンを押すと「お電話で」と出すようにしてある（`contact/index.html` の末尾）。
+  送信先を作ったら差し替える
+- 文字のフォント（use.typekit.net）は制作会社の Adobe Fonts。切れたら代わりの文字で出る
+- 旧サイトのアドレスの揺れは `public/_redirects` で吸収
+
+## 本番切り替えのとき
+1. `public/_headers` の noindex を消す
+2. Cloudflare に seishin2015.com を追加し、**メール（MX など）の設定を先に写す**
+3. ドメインのネームサーバーを Cloudflare に変える → Pages の `seishin-hp` にカスタムドメインを付ける
+4. サイト・メールの送受信を確かめてから、制作会社を解約
