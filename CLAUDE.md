@@ -8,7 +8,8 @@ GitHub（seishokai/seishin.hp）の main → Cloudflare Pages（プロジェク�
 - `public/` の中身がそのまま公開される。ビルドなし・npm なし
 - ページ：`index.html` `about/` `business/` `実績/` `suppliers/` `news/` `contact/` `access/` `topics/テスト/`（お知らせ1件目）
 - 見た目・動き：`public/wp/wp-content/themes/system_original_standard/`（旧テーマの CSS・JS・画像）。パスは旧サイトと同じにしてある
-- 写真：`public/wp/wp-content/uploads/`
+- 写真：`public/wp/wp-content/uploads/`（2026-12-05 に全部 AI 生成の画像へ差し替え。ファイル名は旧サイトのまま）
+- 色：2026-12-05 に緑→青へ変更（style.css・ロゴ SVG・見出し飾り・ファビコン）
 - ヘッダー・フッター・メニューは**各ページに同じものが入っている**。変えるときは全ページ直す（grep で探す）
 - 「歯科医療従事者ですか？」の確認は消さない（医療機器・医薬品の情報のため）
 
