@@ -367,11 +367,37 @@ jQuery(function ($) {
 ( 'fetch' in window ) || document.write( '<script src="/wp/wp-includes/js/dist/vendor/wp-polyfill-fetch.min.js?ver=3.0.0' async charset='UTF-8"></scr' + 'ipt>' );( document.contains ) || document.write( '<script src="/wp/wp-includes/js/dist/vendor/wp-polyfill-node-contains.min.js?ver=3.42.0' async charset='UTF-8"></scr' + 'ipt>' );( window.DOMRect ) || document.write( '<script src="/wp/wp-includes/js/dist/vendor/wp-polyfill-dom-rect.min.js?ver=3.42.0' async charset='UTF-8"></scr' + 'ipt>' );( window.URL && window.URL.prototype && window.URLSearchParams ) || document.write( '<script src="/wp/wp-includes/js/dist/vendor/wp-polyfill-url.min.js?ver=3.6.4' async charset='UTF-8"></scr' + 'ipt>' );( window.FormData && window.FormData.prototype.keys ) || document.write( '<script src="/wp/wp-includes/js/dist/vendor/wp-polyfill-formdata.min.js?ver=3.0.12' async charset='UTF-8"></scr' + 'ipt>' );( Element.prototype.matches && Element.prototype.closest ) || document.write( '<script src="/wp/wp-includes/js/dist/vendor/wp-polyfill-element-closest.min.js?ver=2.0.2' async charset='UTF-8"></scr' + 'ipt>' );( 'objectFit' in document.documentElement.style ) || document.write( '<script src="/wp/wp-includes/js/dist/vendor/wp-polyfill-object-fit.min.js?ver=2.3.4' async charset='UTF-8"></scr' + 'ipt>' );
 </script>
 <script>
-// フォームの送信先は準備中（旧サイトの WordPress には送れないため）
+// お問い合わせフォーム：/api/contact（Cloudflare Pages Functions）へ送る。見た目は旧サイトの Contact Form 7 のまま
 document.addEventListener('submit', function (e) {
-  if (!e.target.closest('.wpcf7')) return;
+  var form = e.target;
+  if (!form.closest('.wpcf7')) return;
   e.preventDefault(); e.stopImmediatePropagation();
-  alert('ただいまフォームからの送信を準備しております。\nお手数ですが、お電話（052-526-3223）にてお問い合わせください。');
+  var out = form.querySelector('.wpcf7-response-output');
+  var btn = form.querySelector('.wpcf7-submit');
+  var show = function (state, msg) {
+    form.classList.remove('init', 'sent', 'invalid', 'failed', 'submitting');
+    form.classList.add(state);
+    form.setAttribute('data-status', state);
+    out.textContent = msg; out.setAttribute('aria-hidden', 'false'); out.style.display = 'block';
+  };
+  var need = [['your-name', 'お名前'], ['your-email', 'メールアドレス'], ['your-message', 'メッセージ本文']]
+    .filter(function (x) { var el = form.elements[x[0]]; return !el || !el.value.trim(); })
+    .map(function (x) { return x[1]; });
+  if (need.length) { show('invalid', need.join('・') + 'をご入力ください。'); return; }
+  if (!window.confirm('この内容で送信します。よろしいですか？')) return;
+  btn.disabled = true; form.classList.add('submitting');
+  fetch('/api/contact', { method: 'POST', body: new FormData(form) })
+    .then(function (r) { return r.json().catch(function () { return { ok: false }; }); })
+    .then(function (j) {
+      if (j && j.ok) {
+        form.reset();
+        show('sent', 'お問い合わせありがとうございます。送信が完了しました。3営業日以内にご返信いたします。');
+      } else {
+        show('failed', (j && j.error) || '送信できませんでした。お手数ですが、お電話（052-526-3223）にてお問い合わせください。');
+      }
+    })
+    .catch(function () { show('failed', '送信できませんでした。お手数ですが、お電話（052-526-3223）にてお問い合わせください。'); })
+    .then(function () { btn.disabled = false; form.classList.remove('submitting'); });
 }, true);
 </script>
 </body>

@@ -1,0 +1,8 @@
+{
+  // お問い合わせフォームのメール送信だけをする Worker。ホームページ（Pages）から service binding で呼ぶ
+  "name": "seishin-mailer",
+  "main": "worker.js",
+  "compatibility_date": "2026-11-01",
+  "send_email": [{ "name": "EMAIL" }],
+  "workers_dev": false
+}

@@ -16,8 +16,14 @@ GitHub（seishokai/seishin.hp）の main → Cloudflare Pages（プロジェク�
 ## 注意
 - デザイン・テーマ・写真の一部は制作会社のもの（著作権）。制作会社の保守契約は 2027年8月末まで
   （解約申請は満了日の1ヶ月前まで）。問題が出たら自社のデザインに差し替える
-- お問い合わせフォーム：WordPress へは送れないので、送信ボタンを押すと「お電話で」と出すようにしてある（`contact/index.html` の末尾）。
-  送信先を作ったら差し替える
+- お問い合わせフォーム（2026-12-05 から使える）：
+  - 画面は旧サイトの Contact Form 7 の見た目のまま。送信は `contact/index.html` 末尾のスクリプト → `/api/contact`
+  - 受け口は `functions/api/contact.js`（Pages Functions）。中身は **D1 `seishin-hp` の表 `contacts` に必ず保存**（表は自己修復で作る）
+  - 見えない欄（`_wpcf7_ak_hp_textarea`）に入力があればロボットとして捨てる。同じ IP から10分に5件まで
+  - **メール通知**は `mailer/`（Worker `seishin-mailer`、Cloudflare のメール送信）を Pages から service binding `MAILER` で呼ぶ。
+    Pages の環境変数 `CONTACT_TO`（受信アドレス）と `MAIL_FROM`（既定 noreply@seishokai.dental）。
+    この Worker は Claude の環境からは作れない（権限なし）→ 下の「メール通知のつなぎ方」
+  - 届いた問い合わせを見る：D1 の `SELECT * FROM contacts ORDER BY id DESC`（`mailed=0` はメール未送信）
 - 文字のフォント（use.typekit.net）は制作会社の Adobe Fonts。切れたら代わりの文字で出る
 - 旧サイトのアドレスの揺れは `public/_redirects` で吸収
 
@@ -26,3 +32,9 @@ GitHub（seishokai/seishin.hp）の main → Cloudflare Pages（プロジェク�
 2. Cloudflare に seishin2015.com を追加し、**メール（MX など）の設定を先に写す**
 3. ドメインのネームサーバーを Cloudflare に変える → Pages の `seishin-hp` にカスタムドメインを付ける
 4. サイト・メールの送受信を確かめてから、制作会社を解約
+
+## メール通知のつなぎ方（1回だけ・Cloudflare のダッシュボード）
+1. Workers & Pages → 作成 → GitHub の `seishokai/seishin.hp` を選び、**ルートディレクトリを `mailer`** にして Worker `seishin-mailer` を作る
+2. Pages の `seishin-hp` → 設定 → バインディング → サービスバインディング `MAILER` → `seishin-mailer`
+3. 同じ画面の環境変数に `CONTACT_TO`＝清新の受信アドレス を入れる → 再デプロイ
+4. フォームから1件送って、メールが届くか確かめる
