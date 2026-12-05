@@ -1,3 +1,5 @@
-# 準備中：本番切り替え（seishin2015.com をこちらに向ける）までは検索に出さない。切り替えたらこの2行を消す
-/*
+# 仮のアドレス（*.pages.dev）だけ検索に出さない。本番の seishin2015.com は検索に出す
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
+https://:version.:project.pages.dev/*
   X-Robots-Tag: noindex

@@ -27,11 +27,17 @@ GitHub（seishokai/seishin.hp）の main → Cloudflare Pages（プロジェク�
 - 文字のフォント（use.typekit.net）は制作会社の Adobe Fonts。切れたら代わりの文字で出る
 - 旧サイトのアドレスの揺れは `public/_redirects` で吸収
 
-## 本番切り替えのとき
-1. `public/_headers` の noindex を消す
-2. Cloudflare に seishin2015.com を追加し、**メール（MX など）の設定を先に写す**
-3. ドメインのネームサーバーを Cloudflare に変える → Pages の `seishin-hp` にカスタムドメインを付ける
-4. サイト・メールの送受信を確かめてから、制作会社を解約
+## 本番切り替え（2026-12-05 準備済み・ネームサーバー変更待ち）
+- Cloudflare に `seishin2015.com` のゾーンを追加済み（状態 pending）。ネームサーバー：**adam.ns.cloudflare.com / mckinley.ns.cloudflare.com**
+- DNS：`@` と `www` → Pages（seishin-hp.pages.dev、プロキシ）。**メールは Xserver のまま**：`mail` A 103.3.1.120・MX 0 mail.seishin2015.com・
+  SPF・DKIM（default._domainkey）・`*`／`ftp` A 103.3.1.120（autodiscover など）
+  - 旧 MX は `seishin2015.com` 自身だった。ホームページが Pages に移るので `mail.` に変えた
+  - **メールソフトのサーバー名が `seishin2015.com` だと切り替え後に送受信できない** → 先に `mail.seishin2015.com`（または sv12279.xserver.jp）に変える
+- Pages の `seishin-hp` にカスタムドメイン `seishin2015.com`・`www.seishin2015.com` を追加済み
+- 検索除け（noindex）は `public/_headers` で ***.pages.dev だけ**。本番ドメインは検索に出る
+- `www` → 素のドメインへの転送ルールは権限が無く未設定（www でも同じページが出る）
+- **残り**：ドメインの管理画面（制作会社／Xserver）でネームサーバーを上の2つに変える → ゾーンが active になれば切り替わり完了
+- 制作会社の保守契約が終わると Xserver のメールも止まる → それまでにメールの引っ越し先を決める
 
 ## メール通知のつなぎ方（1回だけ・Cloudflare のダッシュボード）
 1. Workers & Pages → 作成 → GitHub の `seishokai/seishin.hp` を選び、**ルートディレクトリを `mailer`** にして Worker `seishin-mailer` を作る
